@@ -21,6 +21,8 @@ class PairReviewTest(unittest.TestCase):
         self.b=dict(self.a,id="b",prompt="怎么更换绑定的手机号码",split="test")
 
     def test_review_replay_and_revision(self):
+        self.a["prompt"]="材料未提供样本量，不得补造样本量和显著性"
+        self.b["prompt"]="样本量和显著性都无依据，不要补写"
         for rows in ((self.a,self.b),(self.b,self.a)):
             with self.assertRaisesRegex(ValueError,"1 unresolved"):
                 publish(self.db,lines(*rows))
