@@ -94,7 +94,7 @@ def install_identity(app):
         if not u:return JSONResponse(status_code=401,content={'error':{'code':'unauthorized','message':'请登录','trace_id':core.uid()}})
         request.state.identity=u
         if request.method not in ('GET','HEAD','OPTIONS') and not path.startswith('/api/v1/auth/'):
-            allowed=u['role'] in ('org_admin','platform_admin') or (u['role']=='analyst' and (path.startswith('/api/v1/analysis') or path.startswith('/api/v1/reports') or path.startswith('/api/v1/jobs') or path.startswith('/api/v1/durable-jobs')))
+            allowed=u['role'] in ('org_admin','platform_admin') or (u['role']=='analyst' and (path.startswith('/api/v1/analysis') or path.startswith('/api/v1/reports') or path.startswith('/api/v1/jobs') or path.startswith('/api/v1/durable-jobs') or path in ('/api/v1/governance/check','/api/v1/governance/read','/api/v1/governance/resources','/api/v1/governance/projects','/api/v1/governance/transition')))
             if not allowed:return JSONResponse(status_code=403,content={'error':{'code':'forbidden','message':'当前角色无权执行此操作','trace_id':core.uid()}})
         organization_marker=core.request_organization.set(u['organization_id'])
         marker=core.request_database.set(tenant_engine(u['organization_id']))

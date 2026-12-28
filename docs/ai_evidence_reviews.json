@@ -1,0 +1,39 @@
+{
+  "joss-03021": {
+    "record": {
+      "kind": "evidence",
+      "id": "joss-03021",
+      "rights": "licensed",
+      "source": "Michael L. Waskom (2021), seaborn: statistical data visualization, JOSS 6(60), 3021",
+      "text": "期刊引文将该文列为 2021 年第 6 卷第 60 期，文章编号 3021。此条为中文转述。",
+      "locator": "https://joss.theoj.org/papers/10.21105/joss.03021# Citation（期刊页面 Citation 栏）"
+    },
+    "publisher_title": "seaborn: statistical data visualization",
+    "doi": "10.21105/joss.03021",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://joss.theoj.org/papers/10.21105/joss.03021",
+    "status": "checked",
+    "checked": "2026-11-28",
+    "expires": "2026-12-28",
+    "scope": "出版页题录和许可核对；不含撤稿数据库认证"
+  },
+  "plos-1003285": {
+    "record": {
+      "kind": "evidence",
+      "id": "plos-1003285",
+      "rights": "licensed",
+      "source": "Sandve GK, Nekrutenko A, Taylor J, Hovig E (2013), Ten Simple Rules for Reproducible Computational Research, PLOS Computational Biology",
+      "text": "作者在第一条规则中建议记录每个结果的生成步骤，包括所用软件版本、参数及输入。中文转述。",
+      "locator": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285 （Rule 1）"
+    },
+    "publisher_title": "Ten Simple Rules for Reproducible Computational Research",
+    "doi": "10.1371/journal.pcbi.1003285",
+    "license_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285",
+    "source_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285",
+    "publisher_license_statement": "This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+    "status": "checked",
+    "checked": "2026-11-28",
+    "expires": "2026-12-28",
+    "scope": "PLOS 原文第一条规则与原文版权声明。"
+  }
+}

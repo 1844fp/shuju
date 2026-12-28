@@ -339,3 +339,23 @@ procurement.install(app)
 
 import supplier_registry
 supplier_registry.install(app)
+
+import business_governance, business_subledger, business_reconciliation
+business_governance.install(app)
+business_subledger.install(app)
+business_reconciliation.install(app)
+
+import business_procurement, business_close
+business_procurement.install(app)
+business_close.install(app)
+
+import business_quality_rules
+business_quality_rules.install(app)
+import business_sync
+business_sync.install(app)
+
+import agent_memory
+agent_memory.install(app)
+
+import knowledge_governance
+knowledge_governance.install(app)

@@ -18,6 +18,7 @@ class SemanticTests(unittest.TestCase):
   from fastapi.testclient import TestClient
   from sqlalchemy import create_engine
   dbs=[create_engine('sqlite://',connect_args={'check_same_thread':False},poolclass=__import__('sqlalchemy').pool.StaticPool) for _ in range(2)]
+  for db in dbs:self.addCleanup(db.dispose)
   for index,db in enumerate(dbs):
    routes.meta.create_all(db)
    with db.begin() as c:c.execute(routes.docs.insert().values(id=str(index),payload=json.dumps({'id':str(index),'text':'隔离测试','effective_date':'2020-01-01','version':'1'})))

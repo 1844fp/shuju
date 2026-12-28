@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>论文题对评审</title><style>body{font:18px/1.65 system-ui;max-width:44rem;margin:3rem auto;padding:0 1rem}button,input{font:inherit;padding:.4rem .8rem;margin:.25rem}section{border-top:1px solid #aaa}p{white-space:pre-wrap}</style><h1 id="heading"></h1><p>判断两个请求是否可以用同一答案和同一操作完整满足。主题相同但范围、对象或要求不同，应选“不同”。证据不足可选“不确定”。请独立完成本表。页面离开前台时暂停计时。</p><label>评阅者代号 <input id="who"></label><button id="start">开始／恢复</button><section hidden id="card"><small id="progress"></small><p id="left"></p><p id="right"></p><p id="hint"></p><button data-v="same">同义</button><button data-v="different">不同</button><button data-v="uncertain">不确定</button></section><p id="notice" role="status"></p><button hidden id="download">保存结果 JSON</button><script id="payload" type="application/json">__DATA__</script><script>
+const d=JSON.parse(document.querySelector('#payload').textContent), el=id=>document.getElementById(id);
+el('heading').textContent=d.role==='gold'?'独立盲审':'辅助复核';
+let entries=[], reviewer='', tick=null, elapsed=0, active=false;
+function key(){return 'pair-audit:'+d.batch+':'+d.role+':'+reviewer;}
+function save(){try{localStorage.setItem(key(),JSON.stringify(entries));}catch{el('notice').textContent='浏览器无法保存进度，请在本次打开期间完成。';}}
+function stop(){if(tick!==null){elapsed+=performance.now()-tick;tick=null;}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(active&&tick===null)tick=performance.now();});
+function show(){const row=d.items[entries.length];active=!!row;el('card').hidden=!active;if(!row){el('notice').textContent='已完成，请保存结果。';el('download').hidden=false;return;}
+el('progress').textContent=(entries.length+1)+' / '+d.items.length;el('left').textContent=row.a;el('right').textContent=row.b;
+el('hint').textContent=d.role==='operator'?'系统判定：'+(row.model==='same'?'同义':'不同'):'';elapsed=0;tick=document.hidden?null:performance.now();}
+el('start').onclick=()=>{reviewer=el('who').value.trim();if(!reviewer)return;try{entries=JSON.parse(localStorage.getItem(key())||'[]');}catch{entries=[];}
+el('who').disabled=true;el('start').disabled=true;show();};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(!active)return;stop();entries.push({id:d.items[entries.length].id,label:b.dataset.v,seconds:Math.max(.001,elapsed/1000)});save();show();});
+el('download').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({batch:d.batch,role:d.role,reviewer,entries})],{type:'application/json'}));a.href=url;a.download=d.role+'-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
+</script></html>

@@ -1,0 +1,2 @@
+{"kind":"evidence","id":"demo-guide","source":"模拟写作指南 v1","rights":"synthetic","locator":"第1节","text":"引用摘录应保留原文位置。"}
+{"kind":"evaluation","id":"demo-q1","source":"模拟写作训练 v1","rights":"synthetic","prompt":"引用摘录应保留什么？","answer":"原文位置","rubric":"明确指出原文位置得1分。","split":"test"}

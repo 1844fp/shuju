@@ -31,13 +31,13 @@ def execute_analysis(body):
         tools=ServiceTools()
         result=build_graph(tools).invoke({'query':q.model_dump(),'question':question,'mode':'demo'})
     except ImportError:raise HTTPException(503,'agent_dependencies_missing：请安装agents/requirements.txt')
-    from knowledge_vectors import retrieve_documents
+    from knowledge_vectors import retrieve_documents,effective_documents
     from semantic_routes import engine as semantic_engine
     if semantic_engine.status=='ready':
         from knowledge_vectors import docs,meta
         meta.create_all(core.current_db())
         with core.current_db().connect() as c:documents=[json.loads(x) for x in c.execute(select(docs.c.payload)).scalars()]
-        knowledge=semantic_engine.search(question,documents,limit=3)
+        knowledge=semantic_engine.search(question,effective_documents(documents),limit=3)
     else:
         knowledge=retrieve_documents(question)
     result['sources'].extend(knowledge)

@@ -40,9 +40,11 @@ def execute(jid,query):
    with db.connect() as c:
     for row in c.execute(select(core.batches)).mappings():
      if row['kind']!='simulated':raise HTTPException(409,'任务记忆仅允许经授权模拟证据')
+     if row['id'] in refs:raise HTTPException(409,'来源编号冲突')
      refs[row['id']]=row['sha256']
    for row in rows():
     if json.loads(row['payload'])['data_kind']!='simulated':raise HTTPException(409,'任务记忆仅允许模拟工作台记录')
+    if row['id'] in refs:raise HTTPException(409,'来源编号冲突')
     refs[row['id']]=row['snapshot_hash']
    from integrations import register_rows
    if register_rows():raise HTTPException(409,'任务记忆尚未授权台账原文')
@@ -50,8 +52,10 @@ def execute(jid,query):
   current=authorized_refs()
   memory=TaskMemory(harness.path.with_name('task-memory.sqlite'));prior=memory.load(org,jid)
   references=prior['references'] if prior else [{'id':k,'sha256':v} for k,v in current.items()]
+  if len(references)!=len(current) or {r['id']:r['sha256'] for r in references}!=current:
+   raise HTTPException(409,'来源集合或版本变化，请以新任务重新核验')
   result=memory.run(harness,jid,org,query,tools,intent=intent,data_kind='simulated',references=references,resolve_source=lambda organization,key:authorized_refs().get(key) if organization==org else None,approved=approval['decision']=='approved')
-  if any(authorized_refs().get(r['id'])!=r['sha256'] for r in references):raise HTTPException(409,'执行中来源变化')
+  if authorized_refs()!=current:raise HTTPException(409,'执行中来源变化')
  else:result=harness.run(jid,org,query,tools,approved=approval['decision']=='approved')
  with db.begin() as c:c.execute(runs.update().where(runs.c.id==jid,runs.c.organization==org).values(result=json.dumps(result,ensure_ascii=False)))
  return result
